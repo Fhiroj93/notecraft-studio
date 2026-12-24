@@ -1,0 +1,12 @@
+import { createRoot } from "react-dom/client";
+import "@fontsource-variable/onest";
+import "katex/dist/katex.min.css";
+import "./render/doc.css";
+import "./app.css";
+import App from "./App";
+import { registerCustom } from "./design/fonts";
+import { listFonts } from "./io/db";
+import { applyTheme, readPref, type Theme } from "./ui";
+const theme = () => applyTheme(readPref<Theme>("theme", "auto")); theme(); matchMedia("(prefers-color-scheme: dark)").addEventListener("change", theme);
+listFonts().then((l) => Promise.all(l.map((f) => registerCustom(f).catch((e) => console.error(f.family, e))))).catch(console.error);
+createRoot(document.getElementById("root")!).render(<App />);

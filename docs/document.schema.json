@@ -1,0 +1,847 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "NoteCraft document",
+ "type": "object",
+ "required": [
+  "format",
+  "version",
+  "title",
+  "design",
+  "blocks",
+  "floats"
+ ],
+ "properties": {
+  "format": {
+   "const": "notecraft"
+  },
+  "version": {
+   "const": 1
+  },
+  "id": {
+   "type": "string"
+  },
+  "title": {
+   "type": "string"
+  },
+  "createdAt": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "updatedAt": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "design": {
+   "type": "object",
+   "required": [
+    "page",
+    "paper",
+    "type",
+    "look",
+    "hand",
+    "colors",
+    "running"
+   ]
+  },
+  "blocks": {
+   "type": "array",
+   "items": {
+    "oneOf": [
+     {
+      "type": "object",
+      "title": "heading",
+      "required": [
+       "id",
+       "type",
+       "level",
+       "html"
+      ],
+      "properties": {
+       "id": {
+        "$ref": "#/$defs/id"
+       },
+       "type": {
+        "const": "heading"
+       },
+       "style": {
+        "type": "object"
+       },
+       "locked": {
+        "type": "boolean"
+       },
+       "level": {
+        "enum": [
+         1,
+         2,
+         3,
+         4
+        ]
+       },
+       "html": {
+        "$ref": "#/$defs/html"
+       }
+      }
+     },
+     {
+      "type": "object",
+      "title": "paragraph",
+      "required": [
+       "id",
+       "type",
+       "html"
+      ],
+      "properties": {
+       "id": {
+        "$ref": "#/$defs/id"
+       },
+       "type": {
+        "const": "paragraph"
+       },
+       "style": {
+        "type": "object"
+       },
+       "locked": {
+        "type": "boolean"
+       },
+       "html": {
+        "$ref": "#/$defs/html"
+       }
+      }
+     },
+     {
+      "type": "object",
+      "title": "quote",
+      "required": [
+       "id",
+       "type",
+       "html"
+      ],
+      "properties": {
+       "id": {
+        "$ref": "#/$defs/id"
+       },
+       "type": {
+        "const": "quote"
+       },
+       "style": {
+        "type": "object"
+       },
+       "locked": {
+        "type": "boolean"
+       },
+       "html": {
+        "$ref": "#/$defs/html"
+       }
+      }
+     },
+     {
+      "type": "object",
+      "title": "list",
+      "required": [
+       "id",
+       "type",
+       "ordered",
+       "items"
+      ],
+      "properties": {
+       "id": {
+        "$ref": "#/$defs/id"
+       },
+       "type": {
+        "const": "list"
+       },
+       "style": {
+        "type": "object"
+       },
+       "locked": {
+        "type": "boolean"
+       },
+       "ordered": {
+        "type": "boolean"
+       },
+       "start": {
+        "type": "number"
+       },
+       "items": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+         "type": "object",
+         "required": [
+          "html",
+          "level"
+         ],
+         "properties": {
+          "html": {
+           "$ref": "#/$defs/html"
+          },
+          "level": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 4
+          },
+          "done": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "object",
+      "title": "callout",
+      "required": [
+       "id",
+       "type",
+       "kind",
+       "html"
+      ],
+      "properties": {
+       "id": {
+        "$ref": "#/$defs/id"
+       },
+       "type": {
+        "const": "callout"
+       },
+       "style": {
+        "type": "object"
+       },
+       "locked": {
+        "type": "boolean"
+       },
+       "kind": {
+        "enum": [
+         "definition",
+         "important",
+         "example",
+         "note",
+         "warning",
+         "tip",
+         "keypoint",
+         "advantage",
+         "disadvantage",
+         "formula",
+         "question",
+         "summary",
+         "casestudy",
+         "keywords",
+         "cue"
+        ]
+       },
+       "html": {
+        "$ref": "#/$defs/html"
+       }
+      }
+     },
+     {
+      "type": "object",
+      "title": "compare",
+      "required": [
+       "id",
+       "type",
+       "left",
+       "right"
+      ],
+      "properties": {
+       "id": {
+        "$ref": "#/$defs/id"
+       },
+       "type": {
+        "const": "compare"
+       },
+       "style": {
+        "type": "object"
+       },
+       "locked": {
+        "type": "boolean"
+       },
+       "left": {
+        "$ref": "#/$defs/side"
+       },
+       "right": {
+        "$ref": "#/$defs/side"
+       }
+      }
+     },
+     {
+      "type": "object",
+      "title": "table",
+      "required": [
+       "id",
+       "type",
+       "header",
+       "align",
+       "rows"
+      ],
+      "properties": {
+       "id": {
+        "$ref": "#/$defs/id"
+       },
+       "type": {
+        "const": "table"
+       },
+       "style": {
+        "type": "object"
+       },
+       "locked": {
+        "type": "boolean"
+       },
+       "header": {
+        "type": "boolean"
+       },
+       "align": {
+        "type": "array",
+        "items": {
+         "enum": [
+          "left",
+          "center",
+          "right",
+          "justify"
+         ]
+        }
+       },
+       "rows": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "oneOf": [
+           {
+            "type": "null"
+           },
+           {
+            "type": "object",
+            "required": [
+             "html"
+            ],
+            "properties": {
+             "html": {
+              "$ref": "#/$defs/html"
+             },
+             "colspan": {
+              "type": "integer",
+              "minimum": 2
+             },
+             "rowspan": {
+              "type": "integer",
+              "minimum": 2
+             },
+             "background": {
+              "$ref": "#/$defs/color"
+             }
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     },
+     {
+      "type": "object",
+      "title": "code",
+      "required": [
+       "id",
+       "type",
+       "lang",
+       "text"
+      ],
+      "properties": {
+       "id": {
+        "$ref": "#/$defs/id"
+       },
+       "type": {
+        "const": "code"
+       },
+       "style": {
+        "type": "object"
+       },
+       "locked": {
+        "type": "boolean"
+       },
+       "lang": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string"
+       }
+      }
+     },
+     {
+      "type": "object",
+      "title": "math",
+      "required": [
+       "id",
+       "type",
+       "tex"
+      ],
+      "properties": {
+       "id": {
+        "$ref": "#/$defs/id"
+       },
+       "type": {
+        "const": "math"
+       },
+       "style": {
+        "type": "object"
+       },
+       "locked": {
+        "type": "boolean"
+       },
+       "tex": {
+        "type": "string"
+       }
+      }
+     },
+     {
+      "type": "object",
+      "title": "diagram",
+      "required": [
+       "id",
+       "type",
+       "graph"
+      ],
+      "properties": {
+       "id": {
+        "$ref": "#/$defs/id"
+       },
+       "type": {
+        "const": "diagram"
+       },
+       "style": {
+        "type": "object"
+       },
+       "locked": {
+        "type": "boolean"
+       },
+       "graph": {
+        "$ref": "#/$defs/graph"
+       }
+      }
+     },
+     {
+      "type": "object",
+      "title": "mermaid",
+      "required": [
+       "id",
+       "type",
+       "source"
+      ],
+      "properties": {
+       "id": {
+        "$ref": "#/$defs/id"
+       },
+       "type": {
+        "const": "mermaid"
+       },
+       "style": {
+        "type": "object"
+       },
+       "locked": {
+        "type": "boolean"
+       },
+       "source": {
+        "type": "string"
+       }
+      }
+     },
+     {
+      "type": "object",
+      "title": "chart",
+      "required": [
+       "id",
+       "type",
+       "chart"
+      ],
+      "properties": {
+       "id": {
+        "$ref": "#/$defs/id"
+       },
+       "type": {
+        "const": "chart"
+       },
+       "style": {
+        "type": "object"
+       },
+       "locked": {
+        "type": "boolean"
+       },
+       "chart": {
+        "type": "object",
+        "required": [
+         "type",
+         "title",
+         "labels",
+         "series",
+         "legend",
+         "showValues"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "title": "plot",
+      "required": [
+       "id",
+       "type",
+       "plot"
+      ],
+      "properties": {
+       "id": {
+        "$ref": "#/$defs/id"
+       },
+       "type": {
+        "const": "plot"
+       },
+       "style": {
+        "type": "object"
+       },
+       "locked": {
+        "type": "boolean"
+       },
+       "plot": {
+        "type": "object",
+        "required": [
+         "functions",
+         "xMin",
+         "xMax",
+         "title"
+        ]
+       }
+      }
+     },
+     {
+      "type": "object",
+      "title": "image",
+      "required": [
+       "id",
+       "type",
+       "asset",
+       "alt"
+      ],
+      "properties": {
+       "id": {
+        "$ref": "#/$defs/id"
+       },
+       "type": {
+        "const": "image"
+       },
+       "style": {
+        "type": "object"
+       },
+       "locked": {
+        "type": "boolean"
+       },
+       "asset": {
+        "type": "string"
+       },
+       "alt": {
+        "type": "string"
+       }
+      }
+     },
+     {
+      "type": "object",
+      "title": "divider",
+      "required": [
+       "id",
+       "type"
+      ],
+      "properties": {
+       "id": {
+        "$ref": "#/$defs/id"
+       },
+       "type": {
+        "const": "divider"
+       },
+       "style": {
+        "type": "object"
+       },
+       "locked": {
+        "type": "boolean"
+       }
+      }
+     },
+     {
+      "type": "object",
+      "title": "pagebreak",
+      "required": [
+       "id",
+       "type"
+      ],
+      "properties": {
+       "id": {
+        "$ref": "#/$defs/id"
+       },
+       "type": {
+        "const": "pagebreak"
+       },
+       "style": {
+        "type": "object"
+       },
+       "locked": {
+        "type": "boolean"
+       }
+      }
+     },
+     {
+      "type": "object",
+      "title": "toc",
+      "required": [
+       "id",
+       "type"
+      ],
+      "properties": {
+       "id": {
+        "$ref": "#/$defs/id"
+       },
+       "type": {
+        "const": "toc"
+       },
+       "style": {
+        "type": "object"
+       },
+       "locked": {
+        "type": "boolean"
+       }
+      }
+     },
+     {
+      "type": "object",
+      "title": "spacer",
+      "required": [
+       "id",
+       "type",
+       "height"
+      ],
+      "properties": {
+       "id": {
+        "$ref": "#/$defs/id"
+       },
+       "type": {
+        "const": "spacer"
+       },
+       "style": {
+        "type": "object"
+       },
+       "locked": {
+        "type": "boolean"
+       },
+       "height": {
+        "type": "number"
+       }
+      }
+     },
+     {
+      "type": "object",
+      "title": "cover",
+      "required": [
+       "id",
+       "type",
+       "title",
+       "subtitle"
+      ],
+      "properties": {
+       "id": {
+        "$ref": "#/$defs/id"
+       },
+       "type": {
+        "const": "cover"
+       },
+       "style": {
+        "type": "object"
+       },
+       "locked": {
+        "type": "boolean"
+       },
+       "title": {
+        "$ref": "#/$defs/html"
+       },
+       "subtitle": {
+        "$ref": "#/$defs/html"
+       }
+      }
+     },
+     {
+      "type": "object",
+      "title": "footnotes",
+      "required": [
+       "id",
+       "type",
+       "items"
+      ],
+      "properties": {
+       "id": {
+        "$ref": "#/$defs/id"
+       },
+       "type": {
+        "const": "footnotes"
+       },
+       "style": {
+        "type": "object"
+       },
+       "locked": {
+        "type": "boolean"
+       },
+       "items": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "id",
+          "html"
+         ]
+        }
+       }
+      }
+     }
+    ]
+   }
+  },
+  "floats": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "page",
+     "kind",
+     "x",
+     "y",
+     "w",
+     "h",
+     "rotation"
+    ],
+    "properties": {
+     "kind": {
+      "enum": [
+       "text",
+       "sticky",
+       "rect",
+       "ellipse",
+       "star",
+       "bubble",
+       "bracket",
+       "line",
+       "arrow",
+       "marker",
+       "highlight",
+       "pen",
+       "image"
+      ]
+     },
+     "page": {
+      "type": "integer",
+      "minimum": 0
+     }
+    }
+   }
+  },
+  "assets": {
+   "type": "array",
+   "description": "Pictures, base64",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "type",
+     "data",
+     "width",
+     "height"
+    ]
+   }
+  }
+ },
+ "$defs": {
+  "id": {
+   "type": "string",
+   "pattern": "^[\\w-]{1,60}$"
+  },
+  "color": {
+   "type": "string",
+   "pattern": "^#[0-9a-fA-F]{3,8}$"
+  },
+  "html": {
+   "type": "string",
+   "description": "Only b, i, u, s, mark, code, sub, sup, a, br and span. Anything else is removed."
+  },
+  "side": {
+   "type": "object",
+   "required": [
+    "title",
+    "items"
+   ],
+   "properties": {
+    "title": {
+     "$ref": "#/$defs/html"
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/html"
+     }
+    }
+   }
+  },
+  "graph": {
+   "type": "object",
+   "required": [
+    "kind",
+    "direction",
+    "route",
+    "nodes",
+    "edges"
+   ],
+   "properties": {
+    "kind": {
+     "enum": [
+      "flow",
+      "mindmap",
+      "block"
+     ]
+    },
+    "direction": {
+     "enum": [
+      "TB",
+      "LR"
+     ]
+    },
+    "route": {
+     "enum": [
+      "straight",
+      "curved",
+      "elbow"
+     ]
+    },
+    "nodes": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "text",
+       "shape",
+       "x",
+       "y",
+       "w",
+       "h"
+      ]
+     }
+    },
+    "edges": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "from",
+       "to"
+      ]
+     }
+    }
+   }
+  }
+ }
+}
