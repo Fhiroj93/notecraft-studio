@@ -2,6 +2,8 @@
 
 **Your Content. Your Style. Your Perfect Notes.**
 
+**[Open NoteCraft Studio](https://notecraft-studio.vercel.app)**. No account needed. Your notes stay in your browser.
+
 Turn plain text into study notes, handwritten notebooks, diagrams and print-ready PDFs. Everything runs in your browser: no account, no server, no AI service, no API key.
 
 ![The editor with handwritten notes, a sticky note and a flowchart](docs/images/editor.jpg)
